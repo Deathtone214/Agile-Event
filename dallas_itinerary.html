@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dallas Trip Itinerary — Axxess AGILE 2026</title>
+  <style>
+    :root {
+      --blue: #1a4fa0;
+      --blue-light: #2563eb;
+      --blue-pale: #dbeafe;
+      --gold: #b8860b;
+      --gold-light: #fef3c7;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --orange: #c2410c;
+      --orange-light: #ffedd5;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --radius: 14px;
+      --shadow: 0 2px 16px rgba(0,0,0,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+      min-height: 100vh;
+      color: var(--gray-800);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 40px 24px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 5px 18px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #93c5fd;
+    }
+    header h1 {
+      font-size: clamp(24px, 5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p { color: #93c5fd; font-size: 15px; margin-top: 4px; }
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .meta-pill span { font-size: 16px; }
+
+    /* ── NAV TABS ── */
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 16px 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: 0.3px;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: white;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+    }
+
+    /* ── MAIN ── */
+    .main { padding: 24px 16px 60px; max-width: 920px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── DAY HEADER ── */
+    .day-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; margin-top: 8px; }
+    .day-badge {
+      background: var(--blue);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(26,79,160,0.35);
+    }
+    .day-title { font-size: 20px; font-weight: 700; color: white; }
+    .day-subtitle { font-size: 13px; color: #93c5fd; margin-top: 2px; }
+
+    /* ── CARD ── */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--blue);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.13); }
+    .card.gold  { border-left-color: var(--gold); }
+    .card.green { border-left-color: var(--green); }
+    .card.purple{ border-left-color: var(--purple); }
+    .card.red   { border-left-color: var(--red); }
+    .card.teal  { border-left-color: var(--teal); }
+    .card.orange{ border-left-color: var(--orange); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .card-icon { font-size: 22px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    .card-title-group { flex: 1; }
+    .card-time {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; border-radius: 100px; padding: 3px 10px; white-space: nowrap;
+      color: var(--blue); background: var(--blue-pale);
+    }
+    .card.gold   .card-time { color: var(--gold);   background: var(--gold-light); }
+    .card.green  .card-time { color: var(--green);  background: var(--green-light); }
+    .card.purple .card-time { color: var(--purple); background: var(--purple-light); }
+    .card.red    .card-time { color: var(--red);    background: var(--red-light); }
+    .card.teal   .card-time { color: var(--teal);   background: var(--teal-light); }
+    .card.orange .card-time { color: var(--orange); background: var(--orange-light); }
+
+    .card-title    { font-size: 17px; font-weight: 700; color: var(--gray-800); }
+    .card-subtitle { font-size: 13px; color: var(--gray-600); margin-top: 3px; }
+    .card-body     { font-size: 14px; color: var(--gray-600); line-height: 1.65; }
+    .card-body ul  { list-style: none; padding: 0; margin-top: 8px; }
+    .card-body ul li { padding: 4px 0; display: flex; align-items: flex-start; gap: 8px; }
+    .card-body ul li::before { content: '→'; color: var(--blue-light); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tag {
+      font-size: 11px; font-weight: 600; border-radius: 100px; padding: 3px 11px;
+      background: var(--blue-pale); color: var(--blue);
+    }
+    .tag.green  { background: var(--green-light);  color: var(--green); }
+    .tag.gold   { background: var(--gold-light);   color: var(--gold); }
+    .tag.purple { background: var(--purple-light); color: var(--purple); }
+    .tag.teal   { background: var(--teal-light);   color: var(--teal); }
+    .tag.orange { background: var(--orange-light); color: var(--orange); }
+
+    /* ── LINK BUTTONS ── */
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px; padding: 8px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; text-decoration: none; transition: all .2s;
+    }
+    .link-btn.blue   { background: var(--blue-pale);   color: var(--blue); }
+    .link-btn.blue:hover   { background: var(--blue);   color: white; }
+    .link-btn.gold   { background: var(--gold-light);   color: var(--gold); }
+    .link-btn.gold:hover   { background: var(--gold);   color: white; }
+    .link-btn.green  { background: var(--green-light);  color: var(--green); }
+    .link-btn.green:hover  { background: var(--green);  color: white; }
+    .link-btn.purple { background: var(--purple-light); color: var(--purple); }
+    .link-btn.purple:hover { background: var(--purple); color: white; }
+    .link-btn.teal   { background: var(--teal-light);   color: var(--teal); }
+    .link-btn.teal:hover   { background: var(--teal);   color: white; }
+    .link-btn.orange { background: var(--orange-light); color: var(--orange); }
+    .link-btn.orange:hover { background: var(--orange); color: white; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ── FLIGHT ROUTE ── */
+    .flight-route {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 16px 0; text-align: center;
+    }
+    .flight-code   { font-size: 32px; font-weight: 800; color: var(--blue); }
+    .flight-city   { font-size: 11px; color: var(--gray-600); font-weight: 600; text-transform: uppercase; }
+    .flight-time   { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-top: 4px; }
+    .flight-arrow  { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .flight-line   {
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light));
+      position: relative;
+    }
+    .flight-line::after {
+      content: '✈'; position: absolute; top: -11px; left: 50%;
+      transform: translateX(-50%); font-size: 18px; color: var(--blue-light);
+    }
+    .flight-duration { font-size: 11px; color: var(--gray-600); font-weight: 600; margin-top: 4px; }
+
+    /* ── RESTAURANT GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .grid-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--blue);
+      transition: transform .15s;
+    }
+    .grid-card:hover { transform: translateY(-3px); }
+    .grid-card.purple { border-top-color: var(--purple); }
+    .grid-card.teal   { border-top-color: var(--teal); }
+    .grid-card.orange { border-top-color: var(--orange); }
+    .grid-card.green  { border-top-color: var(--green); }
+    .grid-card.gold   { border-top-color: var(--gold); }
+
+    .grid-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .gc-icon { font-size: 24px; }
+    .gc-name { font-size: 15px; font-weight: 700; color: var(--gray-800); }
+    .gc-sub  { font-size: 12px; color: var(--gray-600); }
+    .gc-stars{ color: #f59e0b; font-size: 14px; margin: 6px 0; }
+    .gc-desc { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+    /* ── SECTION DIVIDERS ── */
+    .section-label {
+      color: white; font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin: 28px 0 14px; opacity: 0.7;
+    }
+    .meal-section-title {
+      color: white; font-size: 16px; font-weight: 700;
+      margin: 24px 0 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .meal-section-title::after {
+      content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.2);
+    }
+
+    /* ── HOTEL AMENITIES ── */
+    .hotel-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .amenity-chip {
+      background: var(--gray-100); border-radius: 100px;
+      padding: 5px 12px; font-size: 12px; color: var(--gray-600); font-weight: 500;
+    }
+
+    /* ── EVENT BADGE ── */
+    .event-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fef3c7; color: #92400e;
+      border-radius: 100px; padding: 3px 10px;
+      font-size: 11px; font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* ── QUICK LINKS ── */
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px; margin-top: 8px;
+    }
+    .ql-card {
+      background: white; border-radius: var(--radius); padding: 20px 18px;
+      text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ql-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .ql-icon  { font-size: 28px; }
+    .ql-title { font-size: 14px; font-weight: 700; color: var(--gray-800); }
+    .ql-desc  { font-size: 12px; color: var(--gray-600); }
+    .ql-arrow { font-size: 18px; color: var(--blue-light); margin-top: auto; }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px 18px; }
+      .flight-code { font-size: 24px; }
+      header { padding: 28px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">✦ Trip Itinerary</div>
+  <h1>Dallas, Texas</h1>
+  <p>Axxess AGILE 2026 · Fairmont Hotel · May 3–6, 2026</p>
+  <div class="header-meta">
+    <div class="meta-pill"><span>✈️</span> UA528 · ORD → DFW</div>
+    <div class="meta-pill"><span>🏨</span> Fairmont Hotel</div>
+    <div class="meta-pill"><span>📅</span> 4 Days</div>
+    <div class="meta-pill"><span>🎓</span> Up to 30 CEUs</div>
+  </div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview', this)">🗓 Overview</button>
+  <button class="tab-btn" onclick="showTab('day1', this)">Sun May 3</button>
+  <button class="tab-btn" onclick="showTab('day2', this)">Mon May 4</button>
+  <button class="tab-btn" onclick="showTab('day3', this)">Tue May 5</button>
+  <button class="tab-btn" onclick="showTab('day4', this)">Wed May 6</button>
+  <button class="tab-btn" onclick="showTab('explore', this)">🗺 Explore Dallas</button>
+  <button class="tab-btn" onclick="showTab('dining', this)">🍽 Dining</button>
+  <button class="tab-btn" onclick="showTab('links', this)">🔗 Quick Links</button>
+</div>
+
+<div class="main">
+
+<!-- ════════════════════════════ OVERVIEW ════ -->
+<div id="overview" class="tab-panel active">
+  <div class="day-header" style="margin-top:20px;">
+    <div>
+      <div class="day-title">Trip Overview</div>
+      <div class="day-subtitle">Carlos · May 3–6, 2026 · Dallas, TX</div>
+    </div>
+  </div>
+
+  <!-- Flight -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">✈️</div>
+      <div class="card-title-group">
+        <div class="card-title">United Airlines · Flight UA528</div>
+        <div class="card-subtitle">Sunday, May 3, 2026 · Chicago O'Hare → Dallas Fort Worth</div>
+      </div>
+      <div class="card-time">Departure Day</div>
+    </div>
+    <div class="flight-route">
+      <div class="flight-airport">
+        <div class="flight-code">ORD</div>
+        <div class="flight-city">Chicago O'Hare</div>
+        <div class="flight-time">8:40 AM</div>
+      </div>
+      <div class="flight-arrow">
+        <div class="flight-line"></div>
+        <div class="flight-duration">2 hr 44 min · Non-stop</div>
+      </div>
+      <div class="flight-airport">
+        <div class="flight-code">DFW</div>
+        <div class="flight-city">Dallas Fort Worth</div>
+        <div class="flight-time">11:24 AM</div>
+      </div>
+    </div>
+    <div class="links-row">
+      <a class="link-btn blue" href="https://www.united.com/en/us/flightstatus/" target="_blank">🔍 Check Flight Status</a>
+      <a class="link-btn blue" href="https://www.flightaware.com/live/flight/UAL528" target="_blank">📡 FlightAware Tracker</a>
+    </div>
+  </div>
+
+  <!-- Hotel -->
+  <div class="card gold">
+    <div class="card-header">
+      <div class="card-icon">🏨</div>
+      <div class="card-title-group">
+        <div class="card-title">Fairmont Dallas</div>
+        <div class="card-subtitle">1717 N Akard St, Dallas, TX 75201 · Arts District</div>
+      </div>
+      <div class="card-time">May 3–6</div>
+    </div>
+    <div class="card-body">
+      Historic luxury hotel — also the conference venue. 545 rooms with floor-to-ceiling windows and city views.
+      <div class="hotel-amenities">
+        <span class="amenity-chip">🏊 Olympic Pool</span>
+        <span class="amenity-chip">🍽 Pyramid Restaurant</span>
+        <span class="amenity-chip">☕ Starbucks On-Site</span>
+        <span class="amenity-chip">💼 70K sq ft Meeting Space</span>
+        <span class="amenity-chip">🐾 Pet Friendly</span>
+        <span class="amenity-chip">📶 High-Speed Wi-Fi</span>
+      </div>
+    </div>
+    <div class="links-row">
+      <a class="link-btn gold" href="https://www.fairmont.com/en/hotels/dallas/fairmont-dallas.html" target="_blank">🌐 Hotel Website</a>
+      <a class="link-btn gold" href="https://maps.google.com/?q=Fairmont+Dallas+1717+N+Akard+St+Dallas+TX" target="_blank">📍 Google Maps</a>
+    </div>
+  </div>
+
+  <!-- Conference -->
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">🎓</div>
+      <div class="card-title-group">
+        <div class="card-title">Axxess AGILE 2026</div>
+        <div class="card-subtitle">Growth, Innovation and Leadership Experience · May 4–6</div>
+      </div>
+      <div class="card-time">3 Days</div>
+    </div>
+    <div class="card-body">
+      The premier annual conference for care at home professionals.
+      <ul>
+        <li><strong>Keynote:</strong> Geeta Nayyar, MD, MBA — AI & Healthcare Innovation (WSJ Bestselling Author)</li>
+        <li><strong>Keynote:</strong> Dave Copps — CEO of AI-platform company Worlds</li>
+        <li><strong>EDGE Certification:</strong> 4-hour Leadership Intensive (new in 2026)</li>
+        <li><strong>Up to 30 CEUs</strong> through ANCC · Up to 12 clinical CEUs</li>
+        <li><strong>AGILE Distinction Awards</strong> — David Merk Enduring Legacy Award</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag green">Leadership</span>
+      <span class="tag green">AI in Healthcare</span>
+      <span class="tag green">CEU Credits</span>
+      <span class="tag green">Networking</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn green" href="https://www.axxess.com/agile/education" target="_blank">📚 Education Sessions</a>
+      <a class="link-btn green" href="https://www.axxess.com/agile" target="_blank">🌐 Conference Home</a>
+      <a class="link-btn green" href="https://sslevents.axxess.com/register/agenda" target="_blank">📋 Full Agenda</a>
+    </div>
+  </div>
+
+  <!-- Events highlight -->
+  <div class="card teal">
+    <div class="card-header">
+      <div class="card-icon">🎭</div>
+      <div class="card-title-group">
+        <div class="card-title">Dallas Events During Your Stay</div>
+        <div class="card-subtitle">Concerts, theater, art & more · May 3–6, 2026</div>
+      </div>
+      <div class="card-time">This Weekend</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Sun May 3:</strong> Dallas Symphony Orchestra — "Stravinsky's The Firebird" at Meyerson Symphony Center</li>
+        <li><strong>Sun May 3:</strong> Raye in Concert at South Side Ballroom</li>
+        <li><strong>Sun May 3:</strong> Courtney Barnett at The Studio at The Bomb Factory</li>
+        <li><strong>Sun May 3:</strong> Cottonwood Art Festival (240+ artists) in nearby Richardson</li>
+        <li><strong>Wed May 6:</strong> <em>Wicked</em> Opening Night at Music Hall at Fair Park (runs thru June 14)</li>
+      </ul>
+    </div>
+    <div class="links-row">
+      <a class="link-btn teal" href="https://www.visitdallas.com/events/" target="_blank">📅 Visit Dallas Events</a>
+      <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank">🎟 Get Tickets</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DAY 1 — SUN MAY 3 ════ -->
+<div id="day1" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div class="day-badge">Day 1</div>
+    <div>
+      <div class="day-title">Arrival Day — Explore Dallas</div>
+      <div class="day-subtitle">Sunday, May 3, 2026</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">✈️</div>
+      <div class="card-title-group">
+        <div class="card-title">Depart — United Airlines UA528</div>
+        <div class="card-subtitle">Chicago O'Hare International (ORD) · Terminal to confirm</div>
+      </div>
+      <div class="card-time">8:40 AM</div>
+    </div>
+    <div class="card-body">
+      Non-stop flight to Dallas Fort Worth (DFW). Arrives at <strong>11:24 AM</strong> local time — 2 hr 44 min. You'll have a full afternoon to explore the city before the conference begins Monday!
+    </div>
+    <div class="links-row">
+      <a class="link-btn blue" href="https://www.united.com/en/us/flightstatus/" target="_blank">🔍 Check Status</a>
+      <a class="link-btn blue" href="https://www.flightaware.com/live/flight/UAL528" target="_blank">📡 Track Flight</a>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-header">
+      <div class="card-icon">🚖</div>
+      <div class="card-title-group">
+        <div class="card-title">Arrive DFW → Check In at Fairmont</div>
+        <div class="card-subtitle">Dallas Fort Worth Airport → 1717 N Akard St (~ 25 min ride)</div>
+      </div>
+      <div class="card-time">~12:00 PM</div>
+    </div>
+    <div class="card-body">
+      Take Uber/Lyft or taxi from DFW (~25 min, ~$35–45). Check in early if your room is ready, or drop your bags with the concierge and head out to explore.
+    </div>
+    <div class="links-row">
+      <a class="link-btn gold" href="https://maps.google.com/?q=Dallas+Fort+Worth+Airport+to+Fairmont+Dallas" target="_blank">🗺 Get Directions</a>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-header">
+      <div class="card-icon">🏛</div>
+      <div class="card-title-group">
+        <div class="card-title">Afternoon — Dallas Arts District Walk</div>
+        <div class="card-subtitle">Right outside your hotel door · Free admission available</div>
+      </div>
+      <div class="card-time">1:00 PM</div>
+    </div>
+    <div class="card-body">
+      The largest urban arts district in the U.S. is steps from the Fairmont. Spend the afternoon exploring:
+      <ul>
+        <li><strong>Dallas Museum of Art</strong> — Free admission. World-class collection from ancient to contemporary</li>
+        <li><strong>Nasher Sculpture Center</strong> — $10. Beautiful indoor/outdoor sculpture garden</li>
+        <li><strong>Crow Museum of Asian Art</strong> — Free. Exceptional Asian art collection</li>
+        <li><strong>Klyde Warren Park</strong> — Free. Lively urban park with food trucks, lawn games &amp; live events</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag teal">Free Options</span>
+      <span class="tag teal">Walkable</span>
+      <span class="tag teal">Arts District</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn teal" href="https://www.dma.org" target="_blank">🖼 Dallas Museum of Art</a>
+      <a class="link-btn teal" href="https://www.klydewarrenpark.org" target="_blank">🌿 Klyde Warren Park</a>
+    </div>
+  </div>
+
+  <div class="card orange">
+    <div class="card-header">
+      <div class="card-icon">🏛</div>
+      <div class="card-title-group">
+        <div class="card-title">Optional — Sixth Floor Museum at Dealey Plaza</div>
+        <div class="card-subtitle">JFK Assassination Site · $18 admission</div>
+      </div>
+      <div class="card-time">3:00 PM</div>
+    </div>
+    <div class="card-body">
+      One of the most historically significant sites in the U.S. Inside the former Texas School Book Depository, this emotionally affecting museum chronicles the life, legacy, and assassination of President Kennedy. The windows overlook the grassy knoll and Dealey Plaza.
+    </div>
+    <div class="tag-row">
+      <span class="tag orange">Historic</span>
+      <span class="tag orange">Must-See</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn orange" href="https://www.jfk.org" target="_blank">🌐 Museum Website</a>
+      <a class="link-btn orange" href="https://maps.google.com/?q=Sixth+Floor+Museum+Dealey+Plaza+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-header">
+      <div class="card-icon">🎵</div>
+      <div class="card-title-group">
+        <div class="card-title">Evening — Dallas Symphony Orchestra</div>
+        <div class="card-subtitle">"Stravinsky's The Firebird" · Meyerson Symphony Center · Arts District</div>
+      </div>
+      <div class="card-time">7:30 PM</div>
+    </div>
+    <div class="card-body">
+      The Meyerson Symphony Center is a short walk from the Fairmont. Tonight's performance features Stravinsky's magnificent The Firebird — a spectacular way to kick off your Dallas trip.
+    </div>
+    <div class="event-badge">🎟 Live Tonight</div>
+    <div class="links-row">
+      <a class="link-btn teal" href="https://www.dallassymphony.org" target="_blank">🎻 DSO Website</a>
+      <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank">🎟 Get Tickets</a>
+    </div>
+  </div>
+
+  <div class="card purple">
+    <div class="card-header">
+      <div class="card-icon">🌃</div>
+      <div class="card-title-group">
+        <div class="card-title">Welcome Dinner — Crown Block</div>
+        <div class="card-subtitle">Reunion Tower · Upscale Steak & Sushi · 360° City Views</div>
+      </div>
+      <div class="card-time">8:30 PM</div>
+    </div>
+    <div class="card-body">
+      Cap your arrival night with dinner atop the iconic Reunion Tower. A5 Wagyu, seafood towers, and a breathtaking Dallas skyline panorama — an unforgettable first night.
+    </div>
+    <div class="tag-row">
+      <span class="tag purple">City Views</span>
+      <span class="tag purple">Steak & Sushi</span>
+      <span class="tag purple">Upscale</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank">📅 Reserve on OpenTable</a>
+      <a class="link-btn purple" href="https://maps.google.com/?q=Crown+Block+Dallas+Reunion+Tower" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DAY 2 — MON MAY 4 ════ -->
+<div id="day2" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div class="day-badge">Day 2</div>
+    <div>
+      <div class="day-title">Conference Day 1</div>
+      <div class="day-subtitle">Monday, May 4, 2026</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">☀️</div>
+      <div class="card-title-group">
+        <div class="card-title">Breakfast & Registration</div>
+        <div class="card-subtitle">Fairmont Hotel · Conference Registration Opens</div>
+      </div>
+      <div class="card-time">7:30 AM</div>
+    </div>
+    <div class="card-body">Grab breakfast at the Pyramid Restaurant or the on-site Starbucks. Pick up your badge and conference materials at registration.</div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">🎤</div>
+      <div class="card-title-group">
+        <div class="card-title">Opening Keynote — Geeta Nayyar, MD, MBA</div>
+        <div class="card-subtitle">AI & the Future of Healthcare · WSJ Bestselling Author</div>
+      </div>
+      <div class="card-time">9:00 AM</div>
+    </div>
+    <div class="card-body">
+      Globally recognized physician-technologist on how AI and emerging technologies can reshape healthcare while keeping people at the center of every decision.
+    </div>
+    <div class="tag-row">
+      <span class="tag green">Keynote</span>
+      <span class="tag green">AI in Healthcare</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn green" href="https://www.axxess.com/agile/sessions/" target="_blank">📋 View All Sessions</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🎓</div>
+      <div class="card-title-group">
+        <div class="card-title">EDGE Leadership Certification</div>
+        <div class="card-subtitle">Essentials in Driving Growth and Excellence · 4-Hour Intensive (NEW 2026)</div>
+      </div>
+      <div class="card-time">10:30 AM</div>
+    </div>
+    <div class="card-body">
+      Hands-on leadership certification with practical case studies, interactive scenario discussions, and live knowledge checks. Designed for home health, hospice, and home care leaders.
+    </div>
+    <div class="tag-row">
+      <span class="tag">EDGE Certified</span>
+      <span class="tag">CEU Credits</span>
+      <span class="tag">Interactive</span>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-header">
+      <div class="card-icon">🥗</div>
+      <div class="card-title-group">
+        <div class="card-title">Lunch — The Henry</div>
+        <div class="card-subtitle">Modern American Bistro · Top-rated Yelp 2026</div>
+      </div>
+      <div class="card-time">12:30 PM</div>
+    </div>
+    <div class="card-body">Top-rated on Yelp 2026. Elevated American fare in a vibrant, welcoming atmosphere. A great midday recharge between sessions.</div>
+    <div class="links-row">
+      <a class="link-btn gold" href="https://www.yelp.com/search?cflt=restaurants&find_near=fairmont-dallas-dallas" target="_blank">⭐ Yelp Reviews</a>
+      <a class="link-btn gold" href="https://maps.google.com/?q=The+Henry+Dallas+TX" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">💡</div>
+      <div class="card-title-group">
+        <div class="card-title">Afternoon Sessions & Workshops</div>
+        <div class="card-subtitle">Solution Optimization · Breakout Sessions · Networking</div>
+      </div>
+      <div class="card-time">2:00 PM</div>
+    </div>
+    <div class="card-body">Workshops focused on practical leadership outcomes. Sessions create space for leaders to examine challenges, test assumptions, and sharpen their approach.</div>
+    <div class="links-row">
+      <a class="link-btn green" href="https://sslevents.axxess.com/register/agenda" target="_blank">📋 Full Agenda</a>
+    </div>
+  </div>
+
+  <div class="card purple">
+    <div class="card-header">
+      <div class="card-icon">🥩</div>
+      <div class="card-title-group">
+        <div class="card-title">Dinner — Perry's Steakhouse & Grille</div>
+        <div class="card-subtitle">Classic Texas Steakhouse · Downtown Dallas</div>
+      </div>
+      <div class="card-time">7:00 PM</div>
+    </div>
+    <div class="card-body">One of Dallas's most celebrated steakhouses. Known for prime cuts and the legendary bone-in pork chop. Perfect for networking dinner with fellow attendees.</div>
+    <div class="links-row">
+      <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank">📅 Reserve a Table</a>
+      <a class="link-btn purple" href="https://maps.google.com/?q=Perry's+Steakhouse+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DAY 3 — TUE MAY 5 ════ -->
+<div id="day3" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div class="day-badge">Day 3</div>
+    <div>
+      <div class="day-title">Conference Day 2</div>
+      <div class="day-subtitle">Tuesday, May 5, 2026</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">☀️</div>
+      <div class="card-title-group">
+        <div class="card-title">Morning Sessions</div>
+        <div class="card-subtitle">Fairmont Hotel · AGILE 2026 Day 2</div>
+      </div>
+      <div class="card-time">8:00 AM</div>
+    </div>
+    <div class="card-body">Full conference day. Breakout sessions covering home health, hospice, and home care operational excellence. Network with national care-at-home leaders.</div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">🎤</div>
+      <div class="card-title-group">
+        <div class="card-title">Keynote — Dave Copps</div>
+        <div class="card-subtitle">CEO, Worlds · AI Platform Entrepreneur & Investor</div>
+      </div>
+      <div class="card-time">9:30 AM</div>
+    </div>
+    <div class="card-body">AI entrepreneur on practical applications of AI for business transformation, keeping people central to technological change.</div>
+    <div class="tag-row">
+      <span class="tag green">Keynote</span>
+      <span class="tag green">AI Strategy</span>
+      <span class="tag green">Innovation</span>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-header">
+      <div class="card-icon">🌮</div>
+      <div class="card-title-group">
+        <div class="card-title">Lunch — Meso Maya Comida y Copas</div>
+        <div class="card-subtitle">Authentic Mexican Cuisine · A Dallas Staple</div>
+      </div>
+      <div class="card-time">12:30 PM</div>
+    </div>
+    <div class="card-body">Beloved for creative Mexican cuisine and craft margaritas. Festive atmosphere perfect for a group lunch and a true Dallas experience.</div>
+    <div class="links-row">
+      <a class="link-btn gold" href="https://www.tripadvisor.com/RestaurantsNear-g55711-d98606-Fairmont_Dallas-Dallas_Texas.html" target="_blank">⭐ TripAdvisor</a>
+      <a class="link-btn gold" href="https://maps.google.com/?q=Meso+Maya+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">🏆</div>
+      <div class="card-title-group">
+        <div class="card-title">AGILE Distinction Awards Ceremony</div>
+        <div class="card-subtitle">2026 David Merk Enduring Legacy Award — Bill Dombi</div>
+      </div>
+      <div class="card-time">5:30 PM</div>
+    </div>
+    <div class="card-body">Annual recognition ceremony celebrating excellence in the care at home industry.</div>
+    <div class="tag-row">
+      <span class="tag green">Awards Ceremony</span>
+      <span class="tag green">Networking</span>
+    </div>
+  </div>
+
+  <div class="card purple">
+    <div class="card-header">
+      <div class="card-icon">🍣</div>
+      <div class="card-title-group">
+        <div class="card-title">Dinner — Kessaku</div>
+        <div class="card-subtitle">50th Floor of The National · Japanese Seafood & Sake · 360° Views</div>
+      </div>
+      <div class="card-time">8:00 PM</div>
+    </div>
+    <div class="card-body">Sky-high dining with globally sourced fish, innovative sake cocktails, and an unbeatable Dallas skyline panorama from the historic observation deck.</div>
+    <div class="tag-row">
+      <span class="tag purple">Rooftop Views</span>
+      <span class="tag purple">Fine Dining</span>
+    </div>
+    <div class="links-row">
+      <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank">📅 Reserve on OpenTable</a>
+      <a class="link-btn purple" href="https://maps.google.com/?q=Kessaku+The+National+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DAY 4 — WED MAY 6 ════ -->
+<div id="day4" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div class="day-badge">Day 4</div>
+    <div>
+      <div class="day-title">Conference Day 3 & Departure</div>
+      <div class="day-subtitle">Wednesday, May 6, 2026</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">☀️</div>
+      <div class="card-title-group">
+        <div class="card-title">Final Conference Sessions</div>
+        <div class="card-subtitle">Axxess AGILE 2026 · Closing Day</div>
+      </div>
+      <div class="card-time">8:30 AM</div>
+    </div>
+    <div class="card-body">Final day — closing sessions, workshops, and last networking opportunities. Collect your CEU certificates and make lasting connections.</div>
+    <div class="links-row">
+      <a class="link-btn green" href="https://www.axxess.com/agile/education" target="_blank">📚 Education Details</a>
+      <a class="link-btn green" href="https://sslevents.axxess.com/register/agenda" target="_blank">📋 Agenda</a>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-header">
+      <div class="card-icon">🥑</div>
+      <div class="card-title-group">
+        <div class="card-title">Farewell Lunch — Haywire</div>
+        <div class="card-subtitle">Modern Texas Cuisine · Downtown Dallas</div>
+      </div>
+      <div class="card-time">12:00 PM</div>
+    </div>
+    <div class="card-body">End your Dallas stay with a modern Texas meal at Haywire — a convivial send-off before heading home.</div>
+    <div class="links-row">
+      <a class="link-btn gold" href="https://maps.google.com/?q=Haywire+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-header">
+      <div class="card-icon">🎭</div>
+      <div class="card-title-group">
+        <div class="card-title">Tonight — Wicked Opens at Music Hall at Fair Park</div>
+        <div class="card-subtitle">Opening Night · Runs May 6 – June 14, 2026</div>
+      </div>
+      <div class="card-time">Evening</div>
+    </div>
+    <div class="card-body">
+      The Broadway phenomenon Wicked opens tonight in Dallas. Whether it's your first time or a return visit to hear Elphaba sing, this is a polished, spectacular night out — perfect finale for your trip!
+    </div>
+    <div class="event-badge">🎟 Opening Night</div>
+    <div class="links-row">
+      <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank">🎟 Get Tickets</a>
+      <a class="link-btn teal" href="https://maps.google.com/?q=Music+Hall+at+Fair+Park+Dallas" target="_blank">📍 Directions</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🏨</div>
+      <div class="card-title-group">
+        <div class="card-title">Hotel Checkout</div>
+        <div class="card-subtitle">Fairmont Dallas · Standard noon checkout</div>
+      </div>
+      <div class="card-time">12:00 PM</div>
+    </div>
+    <div class="card-body">Request late checkout if needed. Luggage storage available at the hotel if your return flight is later in the day.</div>
+    <div class="links-row">
+      <a class="link-btn blue" href="https://www.fairmont.com/en/hotels/dallas/fairmont-dallas.html" target="_blank">🌐 Fairmont Dallas</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ EXPLORE DALLAS ════ -->
+<div id="explore" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div>
+      <div class="day-title">Explore Dallas</div>
+      <div class="day-subtitle">Attractions, events & things to do · May 3–6, 2026</div>
+    </div>
+  </div>
+
+  <div class="meal-section-title">📅 Events Happening During Your Stay</div>
+
+  <div class="card-grid">
+    <div class="grid-card teal">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎻</div>
+        <div>
+          <div class="gc-name">Dallas Symphony Orchestra</div>
+          <div class="gc-sub">Meyerson Symphony Center · May 3</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">"Stravinsky's The Firebird" — a spectacular orchestral performance at the world-class Meyerson Symphony Center, steps from the Fairmont.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn teal" href="https://www.dallassymphony.org" target="_blank" style="font-size:12px;">🎟 Tickets</a>
+        <a class="link-btn teal" href="https://maps.google.com/?q=Meyerson+Symphony+Center+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card teal">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎤</div>
+        <div>
+          <div class="gc-name">Raye in Concert</div>
+          <div class="gc-sub">South Side Ballroom · May 3</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">International pop sensation Raye performs live in Dallas on your arrival Sunday. A great option if the symphony isn't your style!</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank" style="font-size:12px;">🎟 Tickets</a>
+        <a class="link-btn teal" href="https://maps.google.com/?q=South+Side+Ballroom+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card teal">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎸</div>
+        <div>
+          <div class="gc-name">Courtney Barnett</div>
+          <div class="gc-sub">The Studio at The Bomb Factory · May 3</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Indie rock star Courtney Barnett plays The Bomb Factory on your first evening in Dallas. Intimate venue with a great atmosphere.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank" style="font-size:12px;">🎟 Tickets</a>
+        <a class="link-btn teal" href="https://maps.google.com/?q=The+Bomb+Factory+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card orange">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎨</div>
+        <div>
+          <div class="gc-name">Cottonwood Art Festival</div>
+          <div class="gc-sub">Richardson, TX · May 2–3</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Semi-annual juried art festival featuring 240+ artists across 14 categories — ceramics, sculpture, jewelry, painting, photography, and more. 20 min from downtown.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn orange" href="https://www.visitdallas.com/events/" target="_blank" style="font-size:12px;">📅 Info</a>
+        <a class="link-btn orange" href="https://maps.google.com/?q=Cottonwood+Park+Richardson+TX" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card teal">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎭</div>
+        <div>
+          <div class="gc-name">Wicked — Opening Night</div>
+          <div class="gc-sub">Music Hall at Fair Park · May 6</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">The Broadway phenomenon opens in Dallas on your final night! Runs May 6–June 14. Opening night is a once-in-a-season event worth catching.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn teal" href="https://seatgeek.com/cities/dallas" target="_blank" style="font-size:12px;">🎟 Tickets</a>
+        <a class="link-btn teal" href="https://maps.google.com/?q=Music+Hall+Fair+Park+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section-title">🏛 Top Attractions Near the Fairmont</div>
+
+  <div class="card-grid">
+    <div class="grid-card green">
+      <div class="grid-card-header">
+        <div class="gc-icon">🖼</div>
+        <div>
+          <div class="gc-name">Dallas Museum of Art</div>
+          <div class="gc-sub">Free Admission · Arts District</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">World-class collection spanning ancient Mediterranean to contemporary art and design. Free admission makes it a must-visit — steps from the Fairmont.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn green" href="https://www.dma.org" target="_blank" style="font-size:12px;">🌐 Website</a>
+        <a class="link-btn green" href="https://maps.google.com/?q=Dallas+Museum+of+Art" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card green">
+      <div class="grid-card-header">
+        <div class="gc-icon">🌿</div>
+        <div>
+          <div class="gc-name">Klyde Warren Park</div>
+          <div class="gc-sub">Free · Food Trucks · Events</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">5-acre urban park connecting the Arts District and Uptown. Food trucks, lawn games, yoga, live concerts, book readings, and open-air movie screenings.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn green" href="https://www.klydewarrenpark.org/events-programming" target="_blank" style="font-size:12px;">📅 Events</a>
+        <a class="link-btn green" href="https://maps.google.com/?q=Klyde+Warren+Park+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card green">
+      <div class="grid-card-header">
+        <div class="gc-icon">🗿</div>
+        <div>
+          <div class="gc-name">Nasher Sculpture Center</div>
+          <div class="gc-sub">$10 · Arts District</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">A stunning indoor/outdoor sculpture garden featuring works by Rodin, Matisse, Picasso, and more. One of the finest sculpture museums in the world.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn green" href="https://www.nashersculpturecenter.org" target="_blank" style="font-size:12px;">🌐 Website</a>
+        <a class="link-btn green" href="https://maps.google.com/?q=Nasher+Sculpture+Center+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card orange">
+      <div class="grid-card-header">
+        <div class="gc-icon">🏛</div>
+        <div>
+          <div class="gc-name">Sixth Floor Museum</div>
+          <div class="gc-sub">$18 · Dealey Plaza</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Inside the former Texas School Book Depository — one of America's most historically significant sites. Chronicles JFK's life, presidency, and assassination with the windows overlooking Dealey Plaza.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn orange" href="https://www.jfk.org" target="_blank" style="font-size:12px;">🌐 Website</a>
+        <a class="link-btn orange" href="https://maps.google.com/?q=Sixth+Floor+Museum+Dealey+Plaza" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card blue">
+      <div class="grid-card-header">
+        <div class="gc-icon">🦕</div>
+        <div>
+          <div class="gc-name">Perot Museum of Nature & Science</div>
+          <div class="gc-sub">~$25 · Downtown</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Futuristic cube-shaped museum with dinosaur skeletons, gemstones, an earthquake simulator, robotics labs, and immersive science experiences. Great for all ages.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://www.perotmuseum.org" target="_blank" style="font-size:12px;">🌐 Website</a>
+        <a class="link-btn blue" href="https://maps.google.com/?q=Perot+Museum+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card blue">
+      <div class="grid-card-header">
+        <div class="gc-icon">🗼</div>
+        <div>
+          <div class="gc-name">Reunion Tower GeO-Deck</div>
+          <div class="gc-sub">$20 · Iconic Landmark</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★</div>
+      <div class="gc-desc">The iconic globe atop Dallas's skyline. 360° panoramic observation deck with interactive digital displays and the Crown Block restaurant below.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://maps.google.com/?q=Reunion+Tower+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+
+    <div class="grid-card purple">
+      <div class="grid-card-header">
+        <div class="gc-icon">🎸</div>
+        <div>
+          <div class="gc-name">Deep Ellum</div>
+          <div class="gc-sub">Free to Explore · Nightlife District</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Dallas's vibrant arts and entertainment district. Live music every night, street murals, eclectic bars, craft breweries, and some of the city's best late-night dining.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://maps.google.com/?q=Deep+Ellum+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+        <a class="link-btn purple" href="https://www.visitdallas.com/events/" target="_blank" style="font-size:12px;">🎵 What's On</a>
+      </div>
+    </div>
+
+    <div class="grid-card green">
+      <div class="grid-card-header">
+        <div class="gc-icon">🦅</div>
+        <div>
+          <div class="gc-name">Crow Museum of Asian Art</div>
+          <div class="gc-sub">Free · Arts District</div>
+        </div>
+      </div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Exceptional collection of Asian art spanning 5,000 years and 20+ countries. Free admission and right in the Arts District — an easy addition to any afternoon walk.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn green" href="https://crowmuseum.org" target="_blank" style="font-size:12px;">🌐 Website</a>
+        <a class="link-btn green" href="https://maps.google.com/?q=Crow+Museum+of+Asian+Art+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DINING ════ -->
+<div id="dining" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div>
+      <div class="day-title">Dining Guide</div>
+      <div class="day-subtitle">Best restaurants near Fairmont Dallas · 2026</div>
+    </div>
+  </div>
+
+  <div class="meal-section-title">☀️ Lunch Recommendations</div>
+  <div class="card-grid">
+    <div class="grid-card">
+      <div class="grid-card-header"><div class="gc-icon">🥗</div><div><div class="gc-name">The Henry</div><div class="gc-sub">Modern American Bistro</div></div></div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Top-rated on Yelp 2026. Elevated American fare with a vibrant, welcoming atmosphere. Great midday break between sessions.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://www.yelp.com/search?cflt=restaurants&find_near=fairmont-dallas-dallas" target="_blank" style="font-size:12px;">⭐ Yelp</a>
+        <a class="link-btn blue" href="https://maps.google.com/?q=The+Henry+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-card-header"><div class="gc-icon">🌮</div><div><div class="gc-name">Meso Maya Comida y Copas</div><div class="gc-sub">Authentic Mexican</div></div></div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">A Dallas staple beloved for creative Mexican cuisine with vibrant flavors and craft margaritas. Perfect for group lunches.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://www.tripadvisor.com/RestaurantsNear-g55711-d98606-Fairmont_Dallas-Dallas_Texas.html" target="_blank" style="font-size:12px;">⭐ TripAdvisor</a>
+        <a class="link-btn blue" href="https://maps.google.com/?q=Meso+Maya+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-card-header"><div class="gc-icon">🍷</div><div><div class="gc-name">Sixty Vines</div><div class="gc-sub">Wine-Forward American</div></div></div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Wine-centric casual dining with shareable plates and a relaxed vibe. Top Yelp 2026 pick.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://www.yelp.com/search?find_desc=Restaurants&find_loc=Dallas,+TX" target="_blank" style="font-size:12px;">⭐ Yelp</a>
+        <a class="link-btn blue" href="https://maps.google.com/?q=Sixty+Vines+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-card-header"><div class="gc-icon">🫶</div><div><div class="gc-name">Café Momentum</div><div class="gc-sub">Contemporary American · Nonprofit</div></div></div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">1510 Pacific Ave. A nonprofit employing young adults — consistently excellent food with a meaningful mission.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn blue" href="https://maps.google.com/?q=Cafe+Momentum+1510+Pacific+Ave+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-card-header"><div class="gc-icon">🌿</div><div><div class="gc-name">Haywire</div><div class="gc-sub">Modern Texas Cuisine</div></div></div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Convivial spot celebrating Texas culinary heritage with modern flair. Ideal for a hearty farewell lunch.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn blue" href="https://maps.google.com/?q=Haywire+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section-title">🌙 Dinner Recommendations</div>
+  <div class="card-grid">
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🗼</div><div><div class="gc-name">Crown Block</div><div class="gc-sub">Reunion Tower · Steak & Sushi</div></div></div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Atop Reunion Tower. A5 Wagyu from Japan, seafood towers, and 360° city views. The ultimate Dallas dining experience.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn purple" href="https://maps.google.com/?q=Crown+Block+Reunion+Tower+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🍣</div><div><div class="gc-name">Kessaku</div><div class="gc-sub">50th Floor · Japanese Seafood</div></div></div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">50th floor of The National. Dallas's freshest globally sourced fish, sake cocktails, and 360° skyline views.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn purple" href="https://maps.google.com/?q=Kessaku+The+National+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🥩</div><div><div class="gc-name">Perry's Steakhouse & Grille</div><div class="gc-sub">Classic Texas Steakhouse</div></div></div>
+      <div class="gc-stars">★★★★½</div>
+      <div class="gc-desc">Iconic Dallas steakhouse. Prime cuts and the legendary bone-in pork chop. Perfect for a business dinner.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn purple" href="https://maps.google.com/?q=Perry's+Steakhouse+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🥗</div><div><div class="gc-name">Corrientes 348</div><div class="gc-sub">Argentinian Steakhouse</div></div></div>
+      <div class="gc-stars">★★★★</div>
+      <div class="gc-desc">Authentic Argentinian cuisine with hearty steaks, empanadas, and a lively South American atmosphere.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn purple" href="https://maps.google.com/?q=Corrientes+348+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🍝</div><div><div class="gc-name">Nonna</div><div class="gc-sub">Italian · 2026 Tastemaker Nominee</div></div></div>
+      <div class="gc-stars">★★★★★</div>
+      <div class="gc-desc">Nominated Dallas Restaurant of the Year 2026. Beloved Italian classics in an elegant, intimate setting.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank" style="font-size:12px;">📅 Reserve</a>
+        <a class="link-btn purple" href="https://maps.google.com/?q=Nonna+Dallas" target="_blank" style="font-size:12px;">📍 Map</a>
+      </div>
+    </div>
+    <div class="grid-card purple">
+      <div class="grid-card-header"><div class="gc-icon">🏛</div><div><div class="gc-name">Pyramid Restaurant</div><div class="gc-sub">Fairmont Hotel · On-Site</div></div></div>
+      <div class="gc-stars">★★★★</div>
+      <div class="gc-desc">Seasonal, locally-sourced Texas cuisine right in the hotel. Perfect for nights you'd rather stay in.</div>
+      <div class="links-row" style="margin-top:12px;">
+        <a class="link-btn purple" href="https://www.fairmont.com/en/hotels/dallas/fairmont-dallas/dining/pyramid-restaurant.restaurant.html" target="_blank" style="font-size:12px;">🌐 Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ QUICK LINKS ════ -->
+<div id="links" class="tab-panel">
+  <div class="day-header" style="margin-top:20px;">
+    <div>
+      <div class="day-title">Quick Links</div>
+      <div class="day-subtitle">Everything you need, one click away</div>
+    </div>
+  </div>
+
+  <div class="section-label">✈️ Flight & Travel</div>
+  <div class="quick-links-grid">
+    <a class="ql-card" href="https://www.united.com/en/us/flightstatus/" target="_blank">
+      <div class="ql-icon">✈️</div><div class="ql-title">UA528 Flight Status</div>
+      <div class="ql-desc">United Airlines official tracker</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.flightaware.com/live/flight/UAL528" target="_blank">
+      <div class="ql-icon">📡</div><div class="ql-title">FlightAware Tracker</div>
+      <div class="ql-desc">Real-time UA528 tracking</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://aviability.com/en/flight/ua528-united-airlines" target="_blank">
+      <div class="ql-icon">🛫</div><div class="ql-title">Aviability UA528</div>
+      <div class="ql-desc">Upcoming UA528 flight info</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://maps.google.com/?q=Dallas+Fort+Worth+International+Airport" target="_blank">
+      <div class="ql-icon">🗺️</div><div class="ql-title">DFW Airport Map</div>
+      <div class="ql-desc">Dallas Fort Worth International</div><div class="ql-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="section-label">🏨 Hotel</div>
+  <div class="quick-links-grid">
+    <a class="ql-card" href="https://www.fairmont.com/en/hotels/dallas/fairmont-dallas.html" target="_blank">
+      <div class="ql-icon">🏨</div><div class="ql-title">Fairmont Dallas</div>
+      <div class="ql-desc">Official hotel website</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.fairmont.com/en/hotels/dallas/fairmont-dallas/dining/pyramid-restaurant.restaurant.html" target="_blank">
+      <div class="ql-icon">🍽</div><div class="ql-title">Pyramid Restaurant</div>
+      <div class="ql-desc">On-site dining at the Fairmont</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://maps.google.com/?q=Fairmont+Dallas+1717+N+Akard+St" target="_blank">
+      <div class="ql-icon">📍</div><div class="ql-title">Hotel Directions</div>
+      <div class="ql-desc">Google Maps · 1717 N Akard St</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.tripadvisor.com/Hotel_Review-g55711-d98606-Reviews-Fairmont_Dallas-Dallas_Texas.html" target="_blank">
+      <div class="ql-icon">⭐</div><div class="ql-title">Hotel Reviews</div>
+      <div class="ql-desc">TripAdvisor — Fairmont Dallas</div><div class="ql-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="section-label">🎓 Conference</div>
+  <div class="quick-links-grid">
+    <a class="ql-card" href="https://www.axxess.com/agile" target="_blank">
+      <div class="ql-icon">🎓</div><div class="ql-title">AGILE 2026 Home</div>
+      <div class="ql-desc">Main conference website</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.axxess.com/agile/education" target="_blank">
+      <div class="ql-icon">📚</div><div class="ql-title">Education Sessions</div>
+      <div class="ql-desc">CEU sessions & education tracks</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://sslevents.axxess.com/register/agenda" target="_blank">
+      <div class="ql-icon">📋</div><div class="ql-title">Full Agenda</div>
+      <div class="ql-desc">Complete conference schedule</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.axxess.com/agile/sessions/" target="_blank">
+      <div class="ql-icon">🎤</div><div class="ql-title">Sessions & Speakers</div>
+      <div class="ql-desc">All 2026 AGILE sessions</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://sslevents.axxess.com/register" target="_blank">
+      <div class="ql-icon">✅</div><div class="ql-title">Registration</div>
+      <div class="ql-desc">Register for AGILE 2026</div><div class="ql-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="section-label">🗺 Explore Dallas</div>
+  <div class="quick-links-grid">
+    <a class="ql-card" href="https://www.visitdallas.com/events/" target="_blank">
+      <div class="ql-icon">📅</div><div class="ql-title">Visit Dallas Events</div>
+      <div class="ql-desc">Official Dallas events calendar</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://seatgeek.com/cities/dallas" target="_blank">
+      <div class="ql-icon">🎟</div><div class="ql-title">SeatGeek — Dallas</div>
+      <div class="ql-desc">Concerts, shows & sports tickets</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.dma.org" target="_blank">
+      <div class="ql-icon">🖼</div><div class="ql-title">Dallas Museum of Art</div>
+      <div class="ql-desc">Free admission · Arts District</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.klydewarrenpark.org/events-programming" target="_blank">
+      <div class="ql-icon">🌿</div><div class="ql-title">Klyde Warren Park</div>
+      <div class="ql-desc">Events, food trucks & more</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.jfk.org" target="_blank">
+      <div class="ql-icon">🏛</div><div class="ql-title">Sixth Floor Museum</div>
+      <div class="ql-desc">JFK Historic Site · $18</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.perotmuseum.org" target="_blank">
+      <div class="ql-icon">🦕</div><div class="ql-title">Perot Museum</div>
+      <div class="ql-desc">Nature & Science Museum</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.dallassymphony.org" target="_blank">
+      <div class="ql-icon">🎻</div><div class="ql-title">Dallas Symphony</div>
+      <div class="ql-desc">Meyerson Symphony Center</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://dallas.culturemap.com" target="_blank">
+      <div class="ql-icon">🗞</div><div class="ql-title">CultureMap Dallas</div>
+      <div class="ql-desc">Local events & nightlife guide</div><div class="ql-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="section-label">🍽 Dining</div>
+  <div class="quick-links-grid">
+    <a class="ql-card" href="https://www.opentable.com/landmark/restaurants-near-fairmont-dallas" target="_blank">
+      <div class="ql-icon">📅</div><div class="ql-title">OpenTable</div>
+      <div class="ql-desc">Reserve near Fairmont Dallas</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.yelp.com/search?cflt=restaurants&find_near=fairmont-dallas-dallas" target="_blank">
+      <div class="ql-icon">⭐</div><div class="ql-title">Yelp — Nearby</div>
+      <div class="ql-desc">Top-rated restaurants near hotel</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.tripadvisor.com/RestaurantsNear-g55711-d98606-Fairmont_Dallas-Dallas_Texas.html" target="_blank">
+      <div class="ql-icon">🗺️</div><div class="ql-title">TripAdvisor Dining</div>
+      <div class="ql-desc">Best restaurants near Fairmont</div><div class="ql-arrow">↗</div>
+    </a>
+    <a class="ql-card" href="https://www.visitdallas.com/neighborhoods/downtown/" target="_blank">
+      <div class="ql-icon">🏙️</div><div class="ql-title">Visit Dallas Guide</div>
+      <div class="ql-desc">Downtown dining & attractions</div><div class="ql-arrow">↗</div>
+    </a>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
